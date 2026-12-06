@@ -193,7 +193,7 @@ const jsonLd = JSON.stringify([
         <div class="container">
           <SectionHeading title="Public Events" />
           <div class="events-grid">
-          <SwipeCarousel id="carousel-events" label="Upcoming events" desktopGrid="1fr" cardMinWidth="100%">
+          <div class="events-list">
             {upcomingEvents.map((e) => (
               <div class="event-card">
                 <div class="event-date-badge">
@@ -261,7 +261,7 @@ const jsonLd = JSON.stringify([
                 </div>
               </div>
             ))}
-          </SwipeCarousel>
+          </div>
           </div>
         </div>
       </section>
@@ -849,7 +849,9 @@ const jsonLd = JSON.stringify([
     margin: 0 auto;
   }
 
-  .events-grid :global(.carousel) {
+  /* Events stack one after another on every screen size (no sideways scroll). */
+  .events-list {
+    display: grid;
     gap: var(--space-lg);
   }
 

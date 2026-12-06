@@ -70,7 +70,8 @@ const {
     .carousel-track {
       display: flex;
       overflow-x: auto;
-      scroll-snap-type: x proximity;
+      /* mandatory: a swipe always comes to rest on one card, never between two */
+      scroll-snap-type: x mandatory;
       -webkit-overflow-scrolling: touch;
       gap: var(--space-md);
       scrollbar-width: none;
@@ -90,6 +91,7 @@ const {
     .carousel-track > :global(*) {
       flex: 0 0 var(--cardMinWidth);
       scroll-snap-align: center;
+      scroll-snap-stop: always; /* one card per swipe, so a fast flick can't skip past */
     }
 
     .carousel-dots {
